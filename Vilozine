@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Миниап регистрация</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+  input { padding: 10px; width: 250px; margin: 5px 0; }
+  button { padding: 10px 20px; margin-top: 10px; }
+  #menu, #registration { display: none; }
+  #message { color: red; font-weight: bold; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+
+<div id="start">
+  <div id="message">Ой, ошибка! Кажется, вы не зарегистрированы.</div>
+  <button id="registerBtn">Регистрация</button>
+</div>
+
+<div id="registration">
+  <h2>Регистрация</h2>
+  <input type="text" id="phone" placeholder="Номер телефона"><br>
+  <input type="text" id="code" placeholder="Код подтверждения"><br>
+  <button id="submitReg">Отправить</button>
+</div>
+
+<div id="menu">
+  <h2>Главное меню</h2>
+  <p>Добро пожаловать! Вы зарегистрированы.</p>
+  <!-- сюда можно добавить кнопки и функции миниапа -->
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+
+// Начало — проверка регистрации (можно потом заменить на реальную проверку)
+let isRegistered = false;
+
+const startDiv = document.getElementById('start');
+const regDiv = document.getElementById('registration');
+const menuDiv = document.getElementById('menu');
+
+document.getElementById('registerBtn').onclick = () => {
+  startDiv.style.display = 'none';
+  regDiv.style.display = 'block';
+};
+
+document.getElementById('submitReg').onclick = () => {
+  const phone = document.getElementById('phone').value.trim();
+  const code = document.getElementById('code').value.trim();
+
+  if(!phone || !code){
+    alert("Введите номер и код!");
+    return;
+  }
+
+  // Здесь можно отправлять данные боту через tg.sendData()
+  tg.sendData(JSON.stringify({phone, code}));
+
+  // После отправки данных считаем пользователя зарегистрированным
+  isRegistered = true;
+
+  regDiv.style.display = 'none';
+  menuDiv.style.display = 'block';
+};
+</script>
+
+</body>
+</html>
